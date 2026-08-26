@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - الحجز السريع</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+    <!-- شعار في الأعلى -->
+    <div class="login-header">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-right"></i>
+            رجوع
+        </a>
+        <img src="https://search.alhgz.com/assets/images/logo.png" alt="شعار الحجز السريع" class="login-logo">
+    </div>
+
+    <div class="login-container">
+        <!-- Step 1: إدخال رقم الجوال -->
+        <div class="login-step" id="step1">
+            <div class="step-header">
+                <h2>أهلاً وسهلاً</h2>
+                <p>ادخل رقم جوالك للبدء</p>
+            </div>
+            <form class="login-form" id="phoneForm">
+                <div class="form-group">
+                    <label>رقم الجوال</label>
+                    <div class="phone-input-wrapper">
+                        <span class="country-code">+966</span>
+                        <input 
+                            type="tel" 
+                            id="phoneInput" 
+                            placeholder="5X XXX XXXX" 
+                            pattern="[0-9]{9}" 
+                            maxlength="9"
+                            required
+                        >
+                    </div>
+                    <small class="form-hint">ادخل رقم الجوال بدون الصفر في البداية</small>
+                </div>
+                <button type="submit" class="btn-submit" id="btnContinue">
+                    <span>متابعة</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </form>
+            <p class="login-footer-text">
+                ليس لديك حساب؟ <a href="#" class="link-signup">إنشاء حساب جديد</a>
+            </p>
+        </div>
+
+        <!-- Step 2: انتظار رمز التحقق -->
+        <div class="login-step hidden" id="step2">
+            <div class="step-header">
+                <h2>جاري الإرسال</h2>
+                <p>سنرسل رمز التحقق إلى جوالك</p>
+            </div>
+            <div class="sending-animation">
+                <div class="phone-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="phone-number" id="displayPhone">+966 50 123 4567</div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <p class="sending-text">جاري إرسال رمز التحقق...</p>
+            </div>
+            <button type="button" class="btn-submit" id="btnSkipStep2" style="margin-top: 20px;">
+                <span>متابعة</span>
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+
+        <!-- Step 3: إدخال رمز التحقق -->
+        <div class="login-step hidden" id="step3">
+            <div class="step-header">
+                <h2>أدخل رمز التحقق</h2>
+                <p id="verificationPhoneText">لقد أرسلنا رمز التحقق إلى +966 50 123 4567</p>
+            </div>
+            <form class="login-form" id="otpForm">
+                <div class="form-group">
+                    <label>رمز التحقق (6 أرقام)</label>
+                    <div class="otp-inputs">
+                        <input type="text" class="otp-input" maxlength="1" placeholder="0" required>
+                        <input type="text" class="otp-input" maxlength="1" placeholder="0" required>
+                        <input type="text" class="otp-input" maxlength="1" placeholder="0" required>
+                        <input type="text" class="otp-input" maxlength="1" placeholder="0" required>
+                        <input type="text" class="otp-input" maxlength="1" placeholder="0" required>
+                        <input type="text" class="otp-input" maxlength="1" placeholder="0" required>
+                    </div>
+                    <small class="form-hint">أدخل الأرقام التي وصلتك برسالة نصية</small>
+                </div>
+
+                <div class="timer-section">
+                    <p>لم تستقبل الرمز؟ <span class="timer" id="timer">01:59</span></p>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnVerify">
+                    <span>تحقق</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </form>
+            <button type="button" class="btn-resend" id="btnResend" disabled>
+                <i class="fas fa-redo"></i>
+                إعادة إرسال الرمز
+            </button>
+        </div>
+
+        <!-- Step 4: نجاح التسجيل -->
+        <div class="login-step hidden" id="step4">
+            <div class="success-animation">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>مرحباً بك!</h2>
+                <p>تم تسجيل دخولك بنجاح</p>
+                <div class="user-welcome" id="welcomeUser"></div>
+            </div>
+            <button type="button" class="btn-submit" id="btnGoHome">
+                <span>اذهب للرئيسية</span>
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- رسائل التنبيه -->
+    <div class="alert" id="alert" style="display: none;">
+        <div class="alert-content">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="alertMessage"></span>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
