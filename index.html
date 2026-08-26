@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الحجز السريع | واجهات حجز حديثة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="responsive.css" />
+  </head>
+  <body>
+    <aside id="mobileSidebar" class="mobile-sidebar" aria-hidden="true">
+      <div class="sidebar-header">
+        <button id="closeSidebar" class="icon-btn" aria-label="إغلاق القائمة">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img src="https://search.alhgz.com/assets/images/logo.png" alt="شعار الحجز السريع" class="sidebar-logo" />
+      </div>
+
+      <div id="guestMenu" class="sidebar-menu-group">
+        <a href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+        <a href="#services"><i class="fa-solid fa-compass"></i> تصفح الخدمات</a>
+        <a href="#about"><i class="fa-solid fa-circle-info"></i> عن الموقع</a>
+        <a href="#contact"><i class="fa-solid fa-phone"></i> اتصل بنا</a>
+        <a href="login.html" class="sidebar-cta"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</a>
+      </div>
+
+      <div id="memberMenu" class="sidebar-menu-group hidden">
+        <div class="member-summary">
+          <img id="memberAvatar" src="https://ui-avatars.com/api/?name=AH&background=6B2D5C&color=fff" alt="صورة العضو" />
+          <div>
+            <strong id="memberName">عضو الحجز السريع</strong>
+            <small id="memberPhone">+966000000000</small>
+          </div>
+        </div>
+        <a href="#"><i class="fa-solid fa-suitcase-rolling"></i> حجوزاتي</a>
+        <a href="#"><i class="fa-solid fa-user"></i> الملف الشخصي</a>
+        <a href="#"><i class="fa-solid fa-heart"></i> المحفوظات المفضلة</a>
+        <a href="#"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+        <a href="#"><i class="fa-solid fa-headset"></i> الدعم والمساعدة</a>
+        <button id="logoutBtn" class="sidebar-logout"><i class="fa-solid fa-right-from-bracket"></i> تسجيل خروج</button>
+      </div>
+    </aside>
+    <div id="sidebarOverlay" class="overlay"></div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <img src="https://search.alhgz.com/assets/images/logo.png" alt="شعار الحجز السريع" />
+        </a>
+
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <a href="index.html">الرئيسية</a>
+          <a href="#services">الخدمات</a>
+          <a href="#about">عن الموقع</a>
+          <a href="#contact">اتصل بنا</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="darkModeToggle" class="icon-btn" aria-label="تبديل الوضع الليلي">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <a id="loginLink" class="btn btn-primary" href="login.html">تسجيل الدخول</a>
+          <button id="openSidebar" class="icon-btn mobile-only" aria-label="فتح القائمة">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>احجز بسرعة... واستمتع بتجربة إقامة استثنائية</h1>
+          <p>أفضل وجهات السكن اليومي والشاليهات والاستراحات بتجربة بحث سريعة ومريحة.</p>
+
+          <form id="searchForm" class="search-box">
+            <div class="search-field">
+              <i class="fa-solid fa-location-dot"></i>
+              <input type="text" placeholder="إلى أين ترغب بالذهاب؟" required />
+            </div>
+            <div class="search-field">
+              <i class="fa-regular fa-calendar"></i>
+              <input type="date" required />
+            </div>
+            <div class="search-field">
+              <i class="fa-solid fa-users"></i>
+              <input type="number" min="1" max="20" value="2" required />
+            </div>
+            <button type="submit" class="btn btn-primary">ابحث الآن</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="services" class="services container">
+        <h2>خدمات مختارة لك</h2>
+        <div class="service-grid">
+          <article class="service-card">
+            <i class="fa-solid fa-house-chimney-window"></i>
+            <h3>شاليهات خاصة</h3>
+            <p>خيارات متنوعة بإطلالات رائعة وأسعار تنافسية تناسب جميع العائلات.</p>
+          </article>
+          <article class="service-card">
+            <i class="fa-solid fa-city"></i>
+            <h3>شقق فندقية</h3>
+            <p>شقق مفروشة مجهزة بالكامل في أفضل مواقع المدن مع حجز فوري.</p>
+          </article>
+          <article class="service-card">
+            <i class="fa-solid fa-umbrella-beach"></i>
+            <h3>منتجعات واستراحات</h3>
+            <p>أماكن فاخرة للراحة والخصوصية مع مرافق ترفيهية متكاملة.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="about container">
+        <h2>عن الحجز السريع</h2>
+        <p>
+          الحجز السريع منصة عربية حديثة تساعدك في العثور على أماكن الإقامة المناسبة
+          بسهولة، مع تجربة استخدام بسيطة ودعم فني متواصل.
+        </p>
+      </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <img src="https://search.alhgz.com/assets/images/logo.png" alt="شعار الحجز السريع" class="footer-logo" />
+          <p>نحو تجربة حجز رقمية أسرع وأكثر احترافية.</p>
+        </div>
+        <div>
+          <h4>روابط مهمة</h4>
+          <a href="#">الشروط والأحكام</a>
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">الأسئلة الشائعة</a>
+        </div>
+        <div>
+          <h4>تواصل معنا</h4>
+          <a href="mailto:support@alhgz.com">support@alhgz.com</a>
+          <a href="tel:+966500000000">+966 50 000 0000</a>
+          <div class="socials">
+            <i class="fa-brands fa-x-twitter"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-snapchat"></i>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
