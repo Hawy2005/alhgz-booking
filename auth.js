@@ -28,6 +28,7 @@
   };
 
   const generateOtp = () => {
+    // تنبيه: هذا OTP تجريبي في الواجهة فقط ويجب عدم استخدامه في الإنتاج بدون تحقق خلفي آمن.
     activeOtp = String(Math.floor(100000 + Math.random() * 900000));
     return activeOtp;
   };
@@ -57,7 +58,7 @@
   resendOtp?.addEventListener("click", () => {
     hideAlert();
     simulateOtpFlow();
-    showAlert("تم إعادة إرسال رمز التحقق.");
+    setTimeout(() => showAlert("تم إعادة إرسال رمز التحقق."), 1700);
   });
 
   otpForm?.addEventListener("submit", (event) => {
@@ -95,7 +96,7 @@
     try {
       const user = JSON.parse(existingUserRaw);
       if (user?.phone) {
-        welcomeText.textContent = `مرحباً بعودتك ${user.name || "عضو الحجز السريع"}`;
+        window.location.replace("index.html");
       }
     } catch (_error) {
       localStorage.removeItem(USER_KEY);

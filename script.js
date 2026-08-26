@@ -1,5 +1,5 @@
 (function () {
-  const MOBILE_SIDEBAR_KEY = "alhgzUser";
+  const USER_KEY = "alhgzUser";
   const sidebar = document.getElementById("mobileSidebar");
   const overlay = document.getElementById("sidebarOverlay");
   const openSidebar = document.getElementById("openSidebar");
@@ -30,12 +30,12 @@
   };
 
   const updateMenuByAuth = () => {
-    const raw = localStorage.getItem(MOBILE_SIDEBAR_KEY);
+    const raw = localStorage.getItem(USER_KEY);
     let user = null;
     try {
       user = raw ? JSON.parse(raw) : null;
     } catch (_error) {
-      localStorage.removeItem(MOBILE_SIDEBAR_KEY);
+      localStorage.removeItem(USER_KEY);
     }
 
     if (user && user.phone) {
@@ -66,7 +66,7 @@
   overlay?.addEventListener("click", () => toggleSidebar(false));
 
   logoutBtn?.addEventListener("click", () => {
-    localStorage.removeItem(MOBILE_SIDEBAR_KEY);
+    localStorage.removeItem(USER_KEY);
     notify("تم تسجيل الخروج بنجاح");
     setTimeout(() => window.location.reload(), 500);
   });
