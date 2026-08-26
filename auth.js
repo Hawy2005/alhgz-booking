@@ -35,6 +35,7 @@
   };
 
   const simulateOtpFlow = () => {
+    hideAlert();
     showStep(2);
     generateOtp();
     setTimeout(() => showStep(3), 1600);
