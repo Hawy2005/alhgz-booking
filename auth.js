@@ -12,6 +12,7 @@
   const dots = Array.from(document.querySelectorAll(".steps-indicator .dot"));
 
   let savedPhone = "";
+  // مخصص للعرض التجريبي فقط: يجب إزالة توليد/تحقق OTP من الواجهة بالكامل في الإنتاج.
   let activeOtp = "";
 
   const showStep = (stepNumber) => {
@@ -65,7 +66,7 @@
   resendOtp?.addEventListener("click", () => {
     hideAlert();
     simulateOtpFlow();
-    setTimeout(() => showAlert("تم إعادة إرسال رمز التحقق."), 1700);
+    setTimeout(() => showAlert("تم إعادة إرسال الرمز، أدخله الآن لإكمال تسجيل الدخول."), 1700);
   });
 
   otpForm?.addEventListener("submit", (event) => {
