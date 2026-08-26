@@ -6,6 +6,7 @@
   const otpInput = document.getElementById("otpInput");
   const resendOtp = document.getElementById("resendOtp");
   const alertBox = document.getElementById("alertBox");
+  const otpHint = document.getElementById("otpHint");
   const welcomeText = document.getElementById("welcomeText");
   const steps = Array.from(document.querySelectorAll(".step"));
   const dots = Array.from(document.querySelectorAll(".steps-indicator .dot"));
@@ -31,6 +32,10 @@
     // تنبيه: هذا OTP تجريبي في الواجهة فقط ويجب عدم استخدامه في الإنتاج بدون تحقق خلفي آمن.
     console.warn("Demo OTP mode: verification is simulated in frontend only.");
     activeOtp = String(Math.floor(100000 + Math.random() * 900000));
+    if (otpHint) {
+      otpHint.textContent = `رمز تجريبي للاختبار: ${activeOtp}`;
+      otpHint.classList.remove("hidden");
+    }
     return activeOtp;
   };
 
