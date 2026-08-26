@@ -29,6 +29,7 @@
 
   const generateOtp = () => {
     // تنبيه: هذا OTP تجريبي في الواجهة فقط ويجب عدم استخدامه في الإنتاج بدون تحقق خلفي آمن.
+    console.warn("Demo OTP mode: verification is simulated in frontend only.");
     activeOtp = String(Math.floor(100000 + Math.random() * 900000));
     return activeOtp;
   };

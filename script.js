@@ -77,7 +77,6 @@
   });
 
   darkModeToggle?.addEventListener("click", () => {
-    document.body.classList.toggle("force-dark");
     document.documentElement.classList.toggle("force-dark");
     notify("تم تبديل المظهر");
   });
