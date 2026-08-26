@@ -50,10 +50,10 @@
       if (loginLink) {
         loginLink.textContent = "حسابي";
         loginLink.href = "#";
-        loginLink.addEventListener("click", (e) => {
+        loginLink.onclick = (e) => {
           e.preventDefault();
           toggleSidebar(true);
-        });
+        };
       }
     } else {
       guestMenu?.classList.remove("hidden");

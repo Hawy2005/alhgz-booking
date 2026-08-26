@@ -467,6 +467,11 @@ html.force-dark {
   color: var(--muted);
 }
 
+.demo-note {
+  font-size: 0.92rem;
+  color: #9e6a00 !important;
+}
+
 form {
   display: grid;
   gap: 10px;
