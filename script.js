@@ -21,11 +21,6 @@ overlay.addEventListener('click', () => {
     overlay.classList.remove('active');
 });
 
-// الذهاب لصفحة التسجيل
-btnLogin.addEventListener('click', () => {
-    window.location.href = 'login.html';
-});
-
 // ====== التحقق من حالة تسجيل الدخول ======
 function checkUserLogin() {
     const user = localStorage.getItem('user');
