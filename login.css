@@ -1,20 +1,20 @@
 /* ====== صفحة التسجيل ====== */
 .login-page {
-    background: linear-gradient(135deg, #6B2D5C 0%, #8B3A7D 100%);
+    background: linear-gradient(135deg, #F5F7FA 0%, #E8EBEF 100%);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
 .login-header {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--white);
     padding: 15px 20px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 20px;
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 2px solid #FFB81C;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .back-btn {
@@ -22,7 +22,7 @@
     left: 20px;
     background: none;
     border: none;
-    color: white;
+    color: #6B2D5C;
     font-size: 1.2rem;
     cursor: pointer;
     display: flex;
@@ -30,10 +30,12 @@
     gap: 5px;
     text-decoration: none;
     transition: all 0.3s ease;
+    font-weight: 600;
 }
 
 .back-btn:hover {
     transform: translateX(5px);
+    color: #FFB81C;
 }
 
 .login-logo {
@@ -50,13 +52,14 @@
 }
 
 .login-step {
-    background: white;
+    background: var(--white);
     padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(107, 45, 92, 0.12);
     width: 100%;
     max-width: 450px;
     animation: slideIn 0.4s ease;
+    border: 1px solid rgba(107, 45, 92, 0.1);
 }
 
 @keyframes slideIn {
@@ -81,7 +84,10 @@
 
 .step-header h2 {
     font-size: 1.8rem;
-    color: #6B2D5C;
+    background: linear-gradient(135deg, #6B2D5C 0%, #8B3A7D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-bottom: 10px;
     font-weight: 800;
 }
@@ -113,15 +119,17 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    border: 2px solid #E0E0E0;
-    border-radius: 8px;
+    border: 2px solid #E8EBEF;
+    border-radius: 10px;
     padding: 12px 15px;
     transition: all 0.3s ease;
+    background: #F8FAFB;
 }
 
 .phone-input-wrapper:focus-within {
     border-color: #6B2D5C;
     box-shadow: 0 0 0 3px rgba(107, 45, 92, 0.1);
+    background: var(--white);
 }
 
 .country-code {
@@ -137,6 +145,7 @@
     outline: none;
     font-size: 1rem;
     color: #333;
+    background: transparent;
 }
 
 .phone-input-wrapper input::placeholder {
@@ -154,7 +163,7 @@
     color: white;
     border: none;
     padding: 14px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: 700;
     font-size: 1rem;
     cursor: pointer;
@@ -163,11 +172,12 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
+    box-shadow: 0 4px 15px rgba(107, 45, 92, 0.2);
 }
 
 .btn-submit:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(107, 45, 92, 0.3);
+    box-shadow: 0 6px 20px rgba(107, 45, 92, 0.3);
 }
 
 .btn-submit:active {
@@ -194,6 +204,7 @@
 }
 
 .link-signup:hover {
+    color: #FFB81C;
     text-decoration: underline;
 }
 
@@ -205,7 +216,10 @@
 
 .phone-icon {
     font-size: 4rem;
-    color: #6B2D5C;
+    background: linear-gradient(135deg, #6B2D5C 0%, #8B3A7D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-bottom: 20px;
     animation: bounce 1s infinite;
 }
@@ -229,7 +243,7 @@
 .progress-bar {
     width: 100%;
     height: 4px;
-    background-color: #E0E0E0;
+    background-color: #E8EBEF;
     border-radius: 2px;
     overflow: hidden;
     margin-bottom: 20px;
@@ -266,24 +280,26 @@
 .otp-input {
     width: 100%;
     aspect-ratio: 1;
-    border: 2px solid #E0E0E0;
-    border-radius: 8px;
+    border: 2px solid #E8EBEF;
+    border-radius: 10px;
     text-align: center;
     font-size: 1.5rem;
     font-weight: 700;
     color: #6B2D5C;
     transition: all 0.3s ease;
     cursor: text;
+    background: #F8FAFB;
 }
 
 .otp-input:focus {
     border-color: #6B2D5C;
     box-shadow: 0 0 0 3px rgba(107, 45, 92, 0.1);
     outline: none;
+    background: var(--white);
 }
 
 .otp-input::placeholder {
-    color: #E0E0E0;
+    color: #E8EBEF;
 }
 
 /* ====== مؤقت الوقت ====== */
@@ -291,8 +307,9 @@
     text-align: center;
     margin: 20px 0;
     padding: 15px;
-    background-color: #F8F9FA;
-    border-radius: 8px;
+    background: linear-gradient(135deg, #F8FAFB 0%, #F0F3F7 100%);
+    border-radius: 10px;
+    border: 1px solid #E8EBEF;
 }
 
 .timer-section p {
@@ -309,11 +326,11 @@
 /* ====== زر إعادة الإرسال ====== */
 .btn-resend {
     width: 100%;
-    background: none;
+    background: var(--white);
     border: 2px solid #6B2D5C;
     color: #6B2D5C;
     padding: 12px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
@@ -326,13 +343,16 @@
 }
 
 .btn-resend:hover:not(:disabled) {
-    background-color: #6B2D5C;
+    background: linear-gradient(135deg, #6B2D5C 0%, #8B3A7D 100%);
     color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107, 45, 92, 0.2);
 }
 
 .btn-resend:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    border-color: #BDBDBD;
 }
 
 /* ====== شاشة النجاح ====== */
@@ -361,7 +381,10 @@
 }
 
 .success-animation h2 {
-    color: #6B2D5C;
+    background: linear-gradient(135deg, #6B2D5C 0%, #8B3A7D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-bottom: 10px;
     font-size: 1.8rem;
 }
@@ -375,9 +398,10 @@
     background: linear-gradient(135deg, #6B2D5C 0%, #FFB81C 100%);
     color: white;
     padding: 15px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     margin-bottom: 30px;
     font-weight: 600;
+    box-shadow: 0 4px 15px rgba(107, 45, 92, 0.2);
 }
 
 /* ====== تنبيهات ====== */
@@ -385,11 +409,11 @@
     position: fixed;
     bottom: 20px;
     left: 20px;
-    background-color: #E74C3C;
+    background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
     color: white;
     padding: 15px 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
     animation: slideUp 0.3s ease;
     z-index: 1000;
 }
