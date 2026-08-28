@@ -8,36 +8,44 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
     <!-- هيدر -->
     <header class="header">
         <div class="header-container">
+            <!-- الشعار في الوسط -->
             <div class="logo-section">
-                <img src="https://search.alhgz.com/assets/images/logo.png" alt="الحجز السريع" class="logo">
+                <span class="site-name">الحجز السريع</span>
             </div>
-            
+
+            <!-- القائمة العلوية (سطح المكتب فقط) -->
             <nav class="nav-desktop">
                 <a href="#" class="nav-link">الرئيسية</a>
-                <a href="#" class="nav-link">تصفح الخدمات</a>
+                <a href="#" class="nav-link">الخدمات</a>
                 <a href="#" class="nav-link">عن الموقع</a>
                 <a href="#" class="nav-link">اتصل بنا</a>
             </nav>
-            
+
+            <!-- الأزرار: همبرجر يمين + تسجيل يسار -->
             <div class="header-actions">
-                <button class="btn-login" id="btnLogin">تسجيل الدخول</button>
-                <button class="menu-toggle" id="menuToggle">
+                <button class="btn-menu" id="menuToggle" title="القائمة">
                     <i class="fas fa-bars"></i>
+                </button>
+                <button class="btn-login" id="btnLogin" title="تسجيل الدخول">
+                    <i class="fas fa-sign-in-alt"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- قائمة يمنى للجوال (قبل التسجيل) -->
+    <!-- القائمة الجانبية -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <h3>القائمة</h3>
             <button class="close-btn" id="closeSidebar">
                 <i class="fas fa-times"></i>
             </button>
+            <h3>القائمة</h3>
         </div>
         <nav class="sidebar-nav">
             <a href="#" class="sidebar-link">
@@ -56,27 +64,19 @@
                 <i class="fas fa-envelope"></i>
                 <span>اتصل بنا</span>
             </a>
-            <hr>
-            <button class="sidebar-link login-link" id="sidebarLoginBtn">
-                <i class="fas fa-sign-in-alt"></i>
-                <span>تسجيل الدخول</span>
-            </button>
         </nav>
     </aside>
 
-    <!-- قائمة العضو (بعد التسجيل) -->
+    <!-- قائمة المستخدم (بعد التسجيل) -->
     <aside class="user-menu" id="userMenu">
         <div class="user-menu-header">
-            <div class="user-avatar">
-                <i class="fas fa-user-circle"></i>
-            </div>
+            <button class="close-btn" id="closeUserMenu">
+                <i class="fas fa-times"></i>
+            </button>
             <div class="user-info">
                 <h3 id="userName">أحمد محمد</h3>
                 <p id="userPhone">+966 50 123 4567</p>
             </div>
-            <button class="close-btn" id="closeUserMenu">
-                <i class="fas fa-times"></i>
-            </button>
         </div>
         <nav class="user-nav">
             <a href="#" class="user-nav-link">
@@ -89,15 +89,11 @@
             </a>
             <a href="#" class="user-nav-link">
                 <i class="fas fa-heart"></i>
-                <span>المحفوظات المفضلة</span>
+                <span>المفضلة</span>
             </a>
             <a href="#" class="user-nav-link">
                 <i class="fas fa-cog"></i>
                 <span>الإعدادات</span>
-            </a>
-            <a href="#" class="user-nav-link">
-                <i class="fas fa-question-circle"></i>
-                <span>الدعم والمساعدة</span>
             </a>
             <hr>
             <a href="#" class="user-nav-link logout" id="btnLogout">
@@ -107,7 +103,64 @@
         </nav>
     </aside>
 
-    <!-- محتوى الصفحة الرئيسية -->
+    <!-- Modal تسجيل الدخول -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- الخطوة 1: إدخال الرقم -->
+            <div class="login-step" id="step1">
+                <div class="step-header">
+                    <h2>أهلاً وسهلاً</h2>
+                    <p>ادخل رقم جوالك للبدء</p>
+                </div>
+                <form class="login-form" id="phoneForm">
+                    <div class="form-group">
+                        <label>رقم الجوال</label>
+                        <div class="phone-input-wrapper">
+                            <span class="country-code">+966</span>
+                            <input type="tel" id="phoneInput" placeholder="5X XXX XXXX" maxlength="9" required>
+                        </div>
+                        <small class="form-hint">أدخل 9 أرقام (يبدأ بـ 5)</small>
+                    </div>
+                    <button type="submit" class="btn-submit">متابعة</button>
+                </form>
+            </div>
+
+            <!-- الخطوة 2: إدخال الرمز -->
+            <div class="login-step hidden" id="step2">
+                <div class="step-header">
+                    <h2>أدخل رمز التحقق</h2>
+                    <p id="verificationPhone"></p>
+                </div>
+                <form class="login-form" id="otpForm">
+                    <div class="otp-inputs">
+                        <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                        <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                        <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                        <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                        <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                        <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                    </div>
+                    <button type="submit" class="btn-submit">تحقق</button>
+                </form>
+            </div>
+
+            <!-- الخطوة 3: النجاح -->
+            <div class="login-step hidden" id="step3">
+                <div class="step-header">
+                    <i class="fas fa-check-circle success-icon"></i>
+                    <h2>تم بنجاح!</h2>
+                    <p>أهلاً <span id="welcomeName">أحمد</span></p>
+                </div>
+                <button class="btn-submit" id="btnGoHome">استمرار</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
     <main class="main-content">
         <!-- قسم البحث -->
         <section class="hero-section">
@@ -137,7 +190,7 @@
         <section class="services-section">
             <h2 class="section-title">خدماتنا المميزة</h2>
             <div class="services-grid">
-                <!-- بطاقة خدمة 1 -->
+                <!-- بطاقة 1 -->
                 <div class="service-card">
                     <div class="service-image">
                         <i class="fas fa-hotel"></i>
@@ -146,20 +199,20 @@
                         <h3>الفنادق</h3>
                         <p>احجز أفضل الفنادق بأسعار مميزة</p>
                         <div class="service-rating">
-                            <span class="stars">
+                            <div class="stars">
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star-half-alt"></i>
-                            </span>
+                            </div>
                             <span class="rating-text">(2,345)</span>
                         </div>
                         <button class="btn-service">استعرض</button>
                     </div>
                 </div>
 
-                <!-- بطاقة خدمة 2 -->
+                <!-- بطاقة 2 -->
                 <div class="service-card">
                     <div class="service-image">
                         <i class="fas fa-car"></i>
@@ -168,20 +221,20 @@
                         <h3>تأجير السيارات</h3>
                         <p>احجز سيارتك بسهولة وسرعة</p>
                         <div class="service-rating">
-                            <span class="stars">
+                            <div class="stars">
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
-                            </span>
+                            </div>
                             <span class="rating-text">(1,890)</span>
                         </div>
                         <button class="btn-service">استعرض</button>
                     </div>
                 </div>
 
-                <!-- بطاقة خدمة 3 -->
+                <!-- بطاقة 3 -->
                 <div class="service-card">
                     <div class="service-image">
                         <i class="fas fa-utensils"></i>
@@ -190,164 +243,63 @@
                         <h3>المطاعم</h3>
                         <p>احجز طاولتك في أفضل المطاعم</p>
                         <div class="service-rating">
-                            <span class="stars">
+                            <div class="stars">
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star-half-alt"></i>
-                            </span>
+                            </div>
                             <span class="rating-text">(3,120)</span>
                         </div>
                         <button class="btn-service">استعرض</button>
                     </div>
                 </div>
-
-                <!-- بطاقة خدمة 4 -->
-                <div class="service-card">
-                    <div class="service-image">
-                        <i class="fas fa-spa"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>مراكز صحية</h3>
-                        <p>احجز جلستك في أفضل المراكز</p>
-                        <div class="service-rating">
-                            <span class="stars">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </span>
-                            <span class="rating-text">(987)</span>
-                        </div>
-                        <button class="btn-service">استعرض</button>
-                    </div>
-                </div>
-
-                <!-- بطاقة خدمة 5 -->
-                <div class="service-card">
-                    <div class="service-image">
-                        <i class="fas fa-cut"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>الحلاقة والتجميل</h3>
-                        <p>احجز موعدك في أفضل الصالونات</p>
-                        <div class="service-rating">
-                            <span class="stars">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star-half-alt"></i>
-                            </span>
-                            <span class="rating-text">(1,543)</span>
-                        </div>
-                        <button class="btn-service">استعرض</button>
-                    </div>
-                </div>
-
-                <!-- بطاقة خدمة 6 -->
-                <div class="service-card">
-                    <div class="service-image">
-                        <i class="fas fa-dumbbell"></i>
-                    </div>
-                    <div class="service-content">
-                        <h3>الصالات الرياضية</h3>
-                        <p>احجز عضويتك في أفضل الصالات</p>
-                        <div class="service-rating">
-                            <span class="stars">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </span>
-                            <span class="rating-text">(2,654)</span>
-                        </div>
-                        <button class="btn-service">استعرض</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم الإحصائيات -->
-        <section class="stats-section">
-            <div class="stat-card">
-                <div class="stat-number">50,000+</div>
-                <p class="stat-label">حجز ناجح</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">25,000+</div>
-                <p class="stat-label">عميل مسجل</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">500+</div>
-                <p class="stat-label">خدمة متاحة</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">4.8/5</div>
-                <p class="stat-label">تقييم المستخدمين</p>
             </div>
         </section>
     </main>
 
-    <!-- فوتر -->
+    <!-- الفوتر -->
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-section">
-                <h4>عن الحجز السريع</h4>
+                <h4>عن الموقع</h4>
                 <ul>
                     <li><a href="#">من نحن</a></li>
-                    <li><a href="#">وظائف</a></li>
-                    <li><a href="#">المدونة</a></li>
-                    <li><a href="#">اخبار</a></li>
+                    <li><a href="#">رسالتنا</a></li>
+                    <li><a href="#">رؤيتنا</a></li>
                 </ul>
             </div>
             <div class="footer-section">
-                <h4>خدماتنا</h4>
+                <h4>الخدمات</h4>
                 <ul>
                     <li><a href="#">الفنادق</a></li>
                     <li><a href="#">السيارات</a></li>
                     <li><a href="#">المطاعم</a></li>
-                    <li><a href="#">الخدمات الصحية</a></li>
                 </ul>
             </div>
             <div class="footer-section">
-                <h4>المساعدة والدعم</h4>
+                <h4>المساعدة</h4>
                 <ul>
-                    <li><a href="#">مركز المساعدة</a></li>
-                    <li><a href="#">اتصل بنا</a></li>
-                    <li><a href="#">الأسئلة الشائعة</a></li>
-                    <li><a href="#">تقديم شكوى</a></li>
+                    <li><a href="#">الدعم</a></li>
+                    <li><a href="#">الشروط</a></li>
+                    <li><a href="#">الخصوصية</a></li>
                 </ul>
             </div>
             <div class="footer-section">
-                <h4>تابعنا</h4>
+                <h4>تواصل معنا</h4>
                 <div class="social-links">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 الحجز السريع. جميع الحقوق محفوظة</p>
-            <div class="footer-links">
-                <a href="#">سياسة الخصوصية</a>
-                <span>|</span>
-                <a href="#">شروط الاستخدام</a>
-                <span>|</span>
-                <a href="#">سياسة الاسترجاع</a>
-            </div>
+            <p>&copy; 2024 الحجز السريع. جميع الحقوق محفوظة.</p>
         </div>
     </footer>
 
-    <!-- Overlay للقوائم -->
-    <div class="overlay" id="overlay"></div>
-
-    <!-- تحميل ملفات JavaScript -->
     <script src="script.js"></script>
 </body>
 </html>
