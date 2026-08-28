@@ -119,10 +119,20 @@ const otpInputs = document.querySelectorAll('.otp-input');
 
 otpInputs.forEach((input, index) => {
     input.addEventListener('input', (e) => {
-        if (e.target.value.length > 1) {
-            e.target.value = e.target.value.slice(0, 1);
+        const value = e.target.value;
+        
+        // السماح فقط بالأرقام
+        if (!/[0-9]/.test(value) && value !== '') {
+            e.target.value = '';
+            return;
         }
         
+        // تحديد طول الإدخال
+        if (value.length > 1) {
+            e.target.value = value.slice(0, 1);
+        }
+        
+        // الانتقال للحقل التالي تلقائياً
         if (e.target.value && index < otpInputs.length - 1) {
             otpInputs[index + 1].focus();
         }
@@ -131,6 +141,13 @@ otpInputs.forEach((input, index) => {
     input.addEventListener('keydown', (e) => {
         if (e.key === 'Backspace' && !e.target.value && index > 0) {
             otpInputs[index - 1].focus();
+        }
+    });
+    
+    // السماح بإدخال الأرقام من لوحة الأرقام على اليمين
+    input.addEventListener('keypress', (e) => {
+        if (!/[0-9]/.test(e.key)) {
+            e.preventDefault();
         }
     });
 });
@@ -272,10 +289,9 @@ function showAlert(message) {
     }, 4000);
 }
 
-// ====== معالجة إدخال الأرقام فقط ======
-phoneInput.addEventListener('keydown', (e) => {
-    const char = String.fromCharCode(e.which);
-    if (!/[0-9]/.test(char)) {
+// ====== معالجة إدخال الأرقام فقط في حقل الجوال ======
+phoneInput.addEventListener('keypress', (e) => {
+    if (!/[0-9]/.test(e.key)) {
         e.preventDefault();
     }
 });
