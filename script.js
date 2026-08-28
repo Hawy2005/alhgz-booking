@@ -3,25 +3,37 @@ const menuToggle = document.getElementById('menuToggle');
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 const closeSidebar = document.getElementById('closeSidebar');
-const btnLogin = document.getElementById('btnLogin');
 
 // فتح/إغلاق القائمة
-menuToggle.addEventListener('click', () => {
-    sidebar.classList.add('active');
-    overlay.classList.add('active');
-});
+if (menuToggle) {
+    menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+}
 
-closeSidebar.addEventListener('click', () => {
-    sidebar.classList.remove('active');
-    overlay.classList.remove('active');
-});
+if (closeSidebar) {
+    closeSidebar.addEventListener('click', () => {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+}
 
-overlay.addEventListener('click', () => {
-    sidebar.classList.remove('active');
-    overlay.classList.remove('active');
+// إغلاق القائمة عند النقر على overlay
+overlay.addEventListener('click', (e) => {
+    if (e.target === overlay && sidebar.classList.contains('active')) {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
 });
 
 // ====== التحقق من حالة تسجيل الدخول ======
+const btnLogin = document.getElementById('btnLogin');
+
 function checkUserLogin() {
     const user = localStorage.getItem('user');
     if (user) {
@@ -57,6 +69,7 @@ function createUserMenuButton() {
         const userMenu = document.getElementById('userMenu');
         userMenu.classList.add('active');
         overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
     });
     return btn;
 }
@@ -67,6 +80,7 @@ if (closeUserMenu) {
     closeUserMenu.addEventListener('click', () => {
         document.getElementById('userMenu').classList.remove('active');
         overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
     });
 }
 
