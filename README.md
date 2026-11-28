@@ -48,6 +48,7 @@
 alhgz-booking/
 ├── index.html          # الصفحة الرئيسية
 ├── login.html          # صفحة التسجيل
+├── new_page.html       # صفحة اختيار الجنسية
 ├── styles.css          # تنسيقات الصفحة الرئيسية
 ├── login.css           # تنسيقات صفحة التسجيل
 ├── script.js           # منطق الصفحة الرئيسية
