@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختيار الجنسية - الحجز السريع</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #f8f9fa;
+            color: #333;
+            font-family: Arial, sans-serif;
+        }
+        main {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 24px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            color: #6b2d5c;
+            font-size: 1.5rem;
+        }
+        .form-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        label {
+            font-weight: bold;
+        }
+        select {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            background: #fff;
+            color: inherit;
+            font: inherit;
+        }
+        select:focus-visible {
+            outline: 3px solid #ffb81c;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>البيانات الشخصية</h1>
+        <form>
+            <div class="form-row">
+                <label for="nationality">الجنسية</label>
+                <select id="nationality" name="nationality" required>
+                    <option value="" selected disabled>اختر الجنسية</option>
+                    <option value="AX">آلاندي (جزر آلاند)</option>
+                    <option value="IS">آيسلندي (آيسلندا)</option>
+                    <option value="AZ">أذربيجاني (أذربيجان)</option>
+                    <option value="TF">أراض فرنسية جنوبية وأنتارتيكية (الأقاليم الجنوبية الفرنسية)</option>
+                    <option value="AR">أرجنتيني (الأرجنتين)</option>
+                    <option value="JO">أردني (الأردن)</option>
+                    <option value="AM">أرميني (أرمينيا)</option>
+                    <option value="AW">أروبي (أروبا)</option>
+                    <option value="AU">أسترالي (أستراليا)</option>
+                    <option value="AF">أفغاني (أفغانستان)</option>
+                    <option value="AL">ألباني (ألبانيا)</option>
+                    <option value="DE">ألماني (ألمانيا)</option>
+                    <option value="US">أمريكي (الولايات المتحدة)</option>
+                    <option value="UM">أمريكي (جزر الولايات المتحدة النائية)</option>
+                    <option value="VI">أمريكي (جزر فيرجن الأمريكية)</option>
+                    <option value="AS">أمريكي سامواني (ساموا الأمريكية)</option>
+                    <option value="AQ">أنتاركتيكي (أنتاركتيكا)</option>
+                    <option value="AG">أنتيغوي وباربودي (أنتيغوا وبربودا)</option>
+                    <option value="AD">أندوري (أندورا)</option>
+                    <option value="AO">أنغولي (أنغولا)</option>
+                    <option value="AI">أنغويلي (أنغويلا)</option>
+                    <option value="UY">أوروغواياني (أورغواي)</option>
+                    <option value="UZ">أوزباكستاني (أوزبكستان)</option>
+                    <option value="UG">أوغندي (أوغندا)</option>
+                    <option value="UA">أوكراني (أوكرانيا)</option>
+                    <option value="ET">إثيوبي (إثيوبيا)</option>
+                    <option value="ER">إريتيري (إريتريا)</option>
+                    <option value="ES">إسباني (إسبانيا)</option>
+                    <option value="EE">إستوني (إستونيا)</option>
+                    <option value="IL">إسرائيلي (إسرائيل)</option>
+                    <option value="CF">إفريقي أوسطي (جمهورية أفريقيا الوسطى)</option>
+                    <option value="IO">إقليم المحيط الهندي البريطاني (الإقليم البريطاني في المحيط الهندي)</option>
+                    <option value="EC">إكوادوري (الإكوادور)</option>
+                    <option value="AE">إماراتي (الإمارات العربية المتحدة)</option>
+                    <option value="ID">إندونيسي (إندونيسيا)</option>
+                    <option value="IR">إيراني (إيران)</option>
+                    <option value="IE">إيرلندي (أيرلندا)</option>
+                    <option value="IT">إيطالي (إيطاليا)</option>
+                    <option value="CI">إيفواري (ساحل العاج)</option>
+                    <option value="PG">بابوي (بابوا غينيا الجديدة)</option>
+                    <option value="PY">باراغواياني (باراغواي)</option>
+                    <option value="PK">باكستاني (باكستان)</option>
+                    <option value="PW">بالاوي (بالاو)</option>
+                    <option value="BS">باهامي (جزر البهاما)</option>
+                    <option value="BH">بحريني (البحرين)</option>
+                    <option value="BR">برازيلي (البرازيل)</option>
+                    <option value="BB">بربادوسي (بربادوس)</option>
+                    <option value="PT">برتغالي (البرتغال)</option>
+                    <option value="BM">برمودي (برمودا)</option>
+                    <option value="BN">بروني (بروناي)</option>
+                    <option value="GB">بريطاني (المملكة المتحدة)</option>
+                    <option value="BE">بلجيكي (بلجيكا)</option>
+                    <option value="BG">بلغاري (بلغاريا)</option>
+                    <option value="BD">بنغلاديشي (بنغلاديش)</option>
+                    <option value="PA">بنمي (بنما)</option>
+                    <option value="BJ">بنيني (بنين)</option>
+                    <option value="BT">بوتاني (بوتان)</option>
+                    <option value="BW">بوتسواني (بوتسوانا)</option>
+                    <option value="PR">بورتوريكي (بورتوريكو)</option>
+                    <option value="BF">بوركيني (بوركينا فاسو)</option>
+                    <option value="BA">بوسني/هرسكي (البوسنة والهرسك)</option>
+                    <option value="BV">بوفيهي (جزيرة بوفيه)</option>
+                    <option value="PL">بولندي (بولندا)</option>
+                    <option value="BO">بوليفي (بوليفيا)</option>
+                    <option value="PF">بولينيزي فرنسي (بولينيزيا الفرنسية)</option>
+                    <option value="PN">بيتكيرني (جزر بيتكيرن)</option>
+                    <option value="PE">بيروفي (بيرو)</option>
+                    <option value="BY">بيلاروسي (بيلاروس)</option>
+                    <option value="BZ">بيليزي (بليز)</option>
+                    <option value="TH">تايلندي (تايلاند)</option>
+                    <option value="TW">تايواني (تايوان)</option>
+                    <option value="TM">تركمانستاني (تركمانستان)</option>
+                    <option value="TR">تركي (تركيا)</option>
+                    <option value="TT">ترينيدادي وتوباغوي (ترينيداد وتوباغو)</option>
+                    <option value="TD">تشادي (تشاد)</option>
+                    <option value="CZ">تشيكي (التشيك)</option>
+                    <option value="TZ">تنزاني (تنزانيا)</option>
+                    <option value="TG">توغي (توغو)</option>
+                    <option value="TV">توفالي (توفالو)</option>
+                    <option value="TK">توكيلاوي (توكيلاو)</option>
+                    <option value="TN">تونسي (تونس)</option>
+                    <option value="TO">تونغي (تونغا)</option>
+                    <option value="TL">تيموري (تيمور - ليشتي)</option>
+                    <option value="GL">جرينلاندي (غرينلاند)</option>
+                    <option value="DZ">جزائري (الجزائر)</option>
+                    <option value="GP">جزر جوادلوب (غوادلوب)</option>
+                    <option value="CC">جزر كوكوس (جزر كوكوس (كيلينغ))</option>
+                    <option value="CX">جزيرة عيد الميلاد (جزيرة كريسماس)</option>
+                    <option value="JM">جمايكي (جامايكا)</option>
+                    <option value="ZA">جنوب إفريقي (جنوب أفريقيا)</option>
+                    <option value="SS">جنوب سوداني (جنوب السودان)</option>
+                    <option value="GU">جوامي (غوام)</option>
+                    <option value="GE">جورجي (جورجيا)</option>
+                    <option value="JE">جيرزي (جيرسي)</option>
+                    <option value="DK">دنماركي (الدانمرك)</option>
+                    <option value="DO">دومينيكي (جمهورية الدومينيكان)</option>
+                    <option value="DM">دومينيكي (دومينيكا)</option>
+                    <option value="CV">رأسي أخضري (الرأس الأخضر)</option>
+                    <option value="RW">رواندي (رواندا)</option>
+                    <option value="RU">روسي (روسيا)</option>
+                    <option value="RO">روماني (رومانيا)</option>
+                    <option value="RE">ريونيوني (روينيون)</option>
+                    <option value="ZM">زامبي (زامبيا)</option>
+                    <option value="WS">ساموي (ساموا)</option>
+                    <option value="BL">سان بارتيلمي (سان بارتليمي)</option>
+                    <option value="MF">ساينت مارتني فرنسي (سان مارتن)</option>
+                    <option value="SX">ساينت مارتني هولندي (سانت مارتن)</option>
+                    <option value="LK">سريلانكي (سريلانكا)</option>
+                    <option value="SA">سعودي (المملكة العربية السعودية)</option>
+                    <option value="SJ">سفالبارد ويان ماين (سفالبارد وجان ماين)</option>
+                    <option value="SV">سلفادوري (السلفادور)</option>
+                    <option value="SK">سلوفاكي (سلوفاكيا)</option>
+                    <option value="SI">سلوفيني (سلوفينيا)</option>
+                    <option value="SG">سنغافوري (سنغافورة)</option>
+                    <option value="SN">سنغالي (السنغال)</option>
+                    <option value="SD">سوداني (السودان)</option>
+                    <option value="SY">سوري (سوريا)</option>
+                    <option value="SR">سورينامي (سورينام)</option>
+                    <option value="SE">سويدي (السويد)</option>
+                    <option value="CH">سويسري (سويسرا)</option>
+                    <option value="SL">سيراليوني (سيراليون)</option>
+                    <option value="SC">سيشيلي (سيشل)</option>
+                    <option value="CL">شيلي (تشيلي)</option>
+                    <option value="EH">صحراوي (الصحراء الغربية)</option>
+                    <option value="RS">صربي (صربيا)</option>
+                    <option value="SO">صومالي (الصومال)</option>
+                    <option value="CN">صيني (الصين)</option>
+                    <option value="TJ">طاجيكستاني (طاجيكستان)</option>
+                    <option value="IQ">عراقي (العراق)</option>
+                    <option value="OM">عماني (عُمان)</option>
+                    <option value="GA">غابوني (الغابون)</option>
+                    <option value="GM">غامبي (غامبيا)</option>
+                    <option value="GH">غاني (غانا)</option>
+                    <option value="GD">غرينادي (غرينادا)</option>
+                    <option value="GT">غواتيمالي (غواتيمالا)</option>
+                    <option value="GY">غياني (غيانا)</option>
+                    <option value="GN">غيني (غينيا)</option>
+                    <option value="GW">غيني (غينيا بيساو)</option>
+                    <option value="GQ">غيني استوائي (غينيا الاستوائية)</option>
+                    <option value="VA">فاتيكاني (الفاتيكان)</option>
+                    <option value="VU">فانواتي (فانواتو)</option>
+                    <option value="FR">فرنسي (فرنسا)</option>
+                    <option value="PH">فلبيني (الفلبين)</option>
+                    <option value="PS">فلسطيني (الأراضي الفلسطينية)</option>
+                    <option value="VE">فنزويلي (فنزويلا)</option>
+                    <option value="FI">فنلندي (فنلندا)</option>
+                    <option value="WF">فوتوني (جزر والس وفوتونا)</option>
+                    <option value="FK">فوكلاندي (جزر فوكلاند)</option>
+                    <option value="VN">فيتنامي (فيتنام)</option>
+                    <option value="CY">قبرصي (قبرص)</option>
+                    <option value="QA">قطري (قطر)</option>
+                    <option value="KM">قمري (جزر القمر)</option>
+                    <option value="KG">قيرغيزستاني (قيرغيزستان)</option>
+                    <option value="KZ">كازاخستاني (كازاخستان)</option>
+                    <option value="NC">كاليدوني (كاليدونيا الجديدة)</option>
+                    <option value="CM">كاميروني (الكاميرون)</option>
+                    <option value="KY">كايماني (جزر كايمان)</option>
+                    <option value="HR">كرواتي (كرواتيا)</option>
+                    <option value="KH">كمبودي (كمبوديا)</option>
+                    <option value="CA">كندي (كندا)</option>
+                    <option value="CU">كوبي (كوبا)</option>
+                    <option value="CW">كوراساوي (كوراساو)</option>
+                    <option value="KR">كوري جنوبي (كوريا الجنوبية)</option>
+                    <option value="KP">كوري شمالي (كوريا الشمالية)</option>
+                    <option value="CR">كوستاريكي (كوستاريكا)</option>
+                    <option value="CO">كولومبي (كولومبيا)</option>
+                    <option value="CD">كونغولي ديمقراطي (الكونغو - كينشاسا)</option>
+                    <option value="CG">كونغي (الكونغو - برازافيل)</option>
+                    <option value="KW">كويتي (الكويت)</option>
+                    <option value="KE">كيني (كينيا)</option>
+                    <option value="LV">لاتيفي (لاتفيا)</option>
+                    <option value="LA">لاوسي (لاوس)</option>
+                    <option value="LB">لبناني (لبنان)</option>
+                    <option value="GS">لمنطقة القطبية الجنوبية (جورجيا الجنوبية وجزر ساندويتش الجنوبية)</option>
+                    <option value="LU">لوكسمبورغي (لوكسمبورغ)</option>
+                    <option value="LY">ليبي (ليبيا)</option>
+                    <option value="LR">ليبيري (ليبيريا)</option>
+                    <option value="LT">ليتواني (ليتوانيا)</option>
+                    <option value="LI">ليختنشتيني (ليختنشتاين)</option>
+                    <option value="LS">ليسوتي (ليسوتو)</option>
+                    <option value="MQ">مارتينيكي (جزر المارتينيك)</option>
+                    <option value="MH">مارشالي (جزر مارشال)</option>
+                    <option value="SM">ماريني (سان مارينو)</option>
+                    <option value="MO">ماكاوي (منطقة ماكاو الإدارية الخاصة)</option>
+                    <option value="MW">مالاوي (ملاوي)</option>
+                    <option value="MV">مالديفي (جزر المالديف)</option>
+                    <option value="MT">مالطي (مالطا)</option>
+                    <option value="MY">ماليزي (ماليزيا)</option>
+                    <option value="IM">ماني (جزيرة مان)</option>
+                    <option value="YT">مايوتي (مايوت)</option>
+                    <option value="HU">مجري (هنغاريا)</option>
+                    <option value="MG">مدغشقري (مدغشقر)</option>
+                    <option value="EG">مصري (مصر)</option>
+                    <option value="MA">مغربي (المغرب)</option>
+                    <option value="MK">مقدوني (مقدونيا الشمالية)</option>
+                    <option value="MX">مكسيكي (المكسيك)</option>
+                    <option value="SZ">من إسواتيني (إسواتيني)</option>
+                    <option value="ME">من الجبل الأسود (الجبل الأسود)</option>
+                    <option value="BI">من بوروندي (بوروندي)</option>
+                    <option value="GI">من جبل طارق (جبل طارق)</option>
+                    <option value="TC">من جزر توركس وكايكوس (جزر توركس وكايكوس)</option>
+                    <option value="SB">من جزر سليمان (جزر سليمان)</option>
+                    <option value="FO">من جزر فارو (جزر فارو)</option>
+                    <option value="VG">من جزر فيرجن البريطانية (جزر فيرجن البريطانية)</option>
+                    <option value="CK">من جزر كوك (جزر كوك)</option>
+                    <option value="MP">من جزر ماريانا الشمالية (جزر ماريانا الشمالية)</option>
+                    <option value="HM">من جزيرة هيرد وجزر ماكدونالد (جزيرة هيرد وجزر ماكدونالد)</option>
+                    <option value="DJ">من جيبوتي (جيبوتي)</option>
+                    <option value="ZW">من زيمبابوي (زيمبابوي)</option>
+                    <option value="PM">من سان بيير ومكويلون (سان بيير ومكويلون)</option>
+                    <option value="VC">من سانت فنسنت والغرينادين (سانت فنسنت وجزر غرينادين)</option>
+                    <option value="KN">من سانت كيتس ونيفيس (سانت كيتس ونيفيس)</option>
+                    <option value="LC">من سانت لوسيا (سانت لوسيا)</option>
+                    <option value="ST">من ساو تومي وبرينسيبي (ساو تومي وبرينسيبي)</option>
+                    <option value="GF">من غويانا الفرنسية (غويانا الفرنسية)</option>
+                    <option value="GG">من غيرنزي (غيرنزي)</option>
+                    <option value="FJ">من فيجي (فيجي)</option>
+                    <option value="KI">من كيريباتي (كيريباتي)</option>
+                    <option value="ML">من مالي (مالي)</option>
+                    <option value="NU">من نيوي (نيوي)</option>
+                    <option value="HT">من هايتي (هايتي)</option>
+                    <option value="BQ">من هولندا الكاريبية (هولندا الكاريبية)</option>
+                    <option value="MN">منغولي (منغوليا)</option>
+                    <option value="MR">موريتاني (موريتانيا)</option>
+                    <option value="MU">موريشيوسي (موريشيوس)</option>
+                    <option value="MZ">موزمبيقي (موزمبيق)</option>
+                    <option value="MD">مولدوفي (مولدوفا)</option>
+                    <option value="MC">موناكي (موناكو)</option>
+                    <option value="MS">مونتسيراتي (مونتسرات)</option>
+                    <option value="MM">ميانماري (ميانمار (بورما))</option>
+                    <option value="FM">ميكرونيزي (ميكرونيزيا)</option>
+                    <option value="NA">ناميبي (ناميبيا)</option>
+                    <option value="NR">ناوروي (ناورو)</option>
+                    <option value="NO">نرويجي (النرويج)</option>
+                    <option value="AT">نمساوي (النمسا)</option>
+                    <option value="NF">نورفوليكي (جزيرة نورفولك)</option>
+                    <option value="NP">نيبالي (نيبال)</option>
+                    <option value="NE">نيجيري (النيجر)</option>
+                    <option value="NG">نيجيري (نيجيريا)</option>
+                    <option value="NI">نيكاراجوي (نيكاراغوا)</option>
+                    <option value="NZ">نيوزيلندي (نيوزيلندا)</option>
+                    <option value="HN">هندوراسي (هندوراس)</option>
+                    <option value="IN">هندي (الهند)</option>
+                    <option value="NL">هولندي (هولندا)</option>
+                    <option value="HK">هونغ كونغي (هونغ كونغ الصينية (منطقة إدارية خاصة))</option>
+                    <option value="SH">هيلاني (سانت هيلينا)</option>
+                    <option value="JP">ياباني (اليابان)</option>
+                    <option value="YE">يمني (اليمن)</option>
+                    <option value="GR">يوناني (اليونان)</option>
+                </select>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
